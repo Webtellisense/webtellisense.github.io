@@ -15,7 +15,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://webtellisense.com/launchbox" />
 
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -503,7 +503,8 @@
                     </ul>
                 </div>
 
-                <form class="lbx-form-card" action="#" method="post" aria-label="Claim a Business Launchbox slot">
+                <form id="lbx-slot-form" class="lbx-form-card" data-whatsapp="2347075848564"
+                    aria-label="Claim a Business Launchbox slot">
                     <h3 class="lbx-h3">Reserve Your Launchbox Slot</h3>
                     <p class="lbx-copy-sm">Takes less than 60 seconds. No obligation until kickoff.</p>
 
@@ -622,6 +623,35 @@
         </div>
     </footer>
 
+
+    <script>
+        (function () {
+            const form = document.getElementById('lbx-slot-form');
+            if (!form) return;
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const phone = (form.dataset.whatsapp || '').replace(/\D/g, '');
+                const name = document.getElementById('lbx-name').value.trim();
+                const business = document.getElementById('lbx-business').value.trim();
+                const contact = document.getElementById('lbx-contact').value.trim();
+                const goal = document.getElementById('lbx-goal').value.trim() || 'Not specified';
+
+                const message = [
+                    'Hello WebTellisense! I want to claim a *Business Launchbox* founding slot (₦199,000).',
+                    '',
+                    `*Full Name:* ${name}`,
+                    `*Business / Brand:* ${business}`,
+                    `*WhatsApp / Phone:* ${contact}`,
+                    `*What I'm Launching / Upgrading:* ${goal}`
+                ].join('\n');
+
+                const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+                window.open(waUrl, '_blank', 'noopener,noreferrer') || (window.location.href = waUrl);
+            });
+        })();
+    </script>
 </body>
 
 </html>
